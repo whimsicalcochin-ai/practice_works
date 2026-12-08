@@ -1,0 +1,36 @@
+def pick_ledger(name, ledgers):
+
+    if not isinstance(name, str):
+        raise TypeError("name must be text")
+    cleaned = name.strip().lower()
+    if not cleaned:
+        return None
+    for ledger in ledgers:
+        if cleaned == ledger.strip().lower():
+            return ledger
+    return None
+
+ledgers = ["HDFC Bank", "Cash", "Sales"]
+assert pick_ledger("HDFC Bank", ledgers) == "HDFC Bank"
+print("Test 1 passed")
+
+assert pick_ledger(" hdfc bank ", ledgers) == "HDFC Bank"
+print("Test 2 passed")
+
+assert pick_ledger("Unknown Bank", ledgers) is None
+print("Test 3 passed")
+
+try:
+    pick_ledger(123, ledgers)
+except TypeError as e:
+    assert str(e) == "name must be text"
+    print("Test 4 passed")
+else:
+    raise AssertionError("Expected TypeError")
+
+
+assert pick_ledger("   ", ledgers) is None
+print("Test 5 passed")
+
+
+print("All tests passed.")
